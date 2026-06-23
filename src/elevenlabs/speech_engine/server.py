@@ -61,9 +61,8 @@ class SpeechEngineServer:
 
     async def serve(self) -> None:
         """Start the WebSocket server.  Blocks until :meth:`stop` is called."""
-        from .resource import verify_speech_engine_jwt  # noqa: E402
-
         import websockets  # noqa: E402 — keep import lazy
+        from .resource import verify_speech_engine_jwt  # noqa: E402
 
         api_key = self._api_key or os.environ.get("ELEVENLABS_API_KEY")
         if not api_key:
